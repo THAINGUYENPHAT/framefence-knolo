@@ -1,0 +1,9 @@
+{
+  "sourceClock": "source_ms",
+  "outputClock": "output_ms",
+  "duration": 6000,
+  "segments": [
+    {"start": 0, "end": 4000, "dest": 0, "p": 1, "q": 1},
+    {"start": 6000, "end": 10000, "dest": 4000, "p": 2, "q": 1}
+  ]
+}

@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:01,100
+The first tile is ready.
+
+2
+00:00:03,400 --> 00:00:04,700
+Leave space between the tiles.
+
+3
+00:00:04,700 --> 00:00:05,600
+Discard this example.
+
+4
+00:00:07,000 --> 00:00:08,200
+Check the next tile.
+
+5
+00:00:08,800 --> 00:00:09,000
+Done.

@@ -1,0 +1,252 @@
+{
+  "profile": "FrameFence example 500–7000ms",
+  "duration": 6000,
+  "rows": [
+    {
+      "id": "1",
+      "status": "PASS",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT"
+      ],
+      "reasons": [],
+      "mapped": {
+        "start": 100,
+        "end": 1100,
+        "text": "The first tile is ready."
+      },
+      "source": {
+        "start": 100,
+        "end": 1100,
+        "text": "The first tile is ready."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+          "receiptId": "qr_a2e80ce8063f472a9ca19634",
+          "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
+          "bundleSha256": "sha256-81e3af74a5843eddb7ab3d401a74c3f9240b2a10278728c975f0230bad5b57d7",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+          "receiptId": "qr_0876743b38c8486f91743f2c",
+          "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
+          "bundleSha256": "sha256-40c8946db0e165cbea75da92dedde2c5b79bc66a604ced835295767a74f1ad48",
+          "integrity": "record-and-replay"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "status": "REVIEW",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-CUT"
+      ],
+      "reasons": [
+        "cue crosses a cut; do not invent text"
+      ],
+      "mapped": null,
+      "source": {
+        "start": 3400,
+        "end": 4700,
+        "text": "Leave space between the tiles."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+          "receiptId": "qr_a2e80ce8063f472a9ca19634",
+          "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
+          "bundleSha256": "sha256-81e3af74a5843eddb7ab3d401a74c3f9240b2a10278728c975f0230bad5b57d7",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+          "receiptId": "qr_0876743b38c8486f91743f2c",
+          "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
+          "bundleSha256": "sha256-40c8946db0e165cbea75da92dedde2c5b79bc66a604ced835295767a74f1ad48",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-CUT",
+          "objectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b",
+          "receiptId": "qr_94e18a935c844894bc54d22e",
+          "receiptFile": "rule-receipts/FF-CUT.receipt.json",
+          "bundleSha256": "sha256-720b9de0b7c3e96e56f5ff74940fff17d71218b3d25ff50a00b86b7f9734fba4",
+          "integrity": "record-and-replay"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "status": "DROP",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-CUT"
+      ],
+      "reasons": [
+        "no retained source interval"
+      ],
+      "mapped": null,
+      "source": {
+        "start": 4700,
+        "end": 5600,
+        "text": "Discard this example."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+          "receiptId": "qr_a2e80ce8063f472a9ca19634",
+          "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
+          "bundleSha256": "sha256-81e3af74a5843eddb7ab3d401a74c3f9240b2a10278728c975f0230bad5b57d7",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+          "receiptId": "qr_0876743b38c8486f91743f2c",
+          "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
+          "bundleSha256": "sha256-40c8946db0e165cbea75da92dedde2c5b79bc66a604ced835295767a74f1ad48",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-CUT",
+          "objectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b",
+          "receiptId": "qr_94e18a935c844894bc54d22e",
+          "receiptFile": "rule-receipts/FF-CUT.receipt.json",
+          "bundleSha256": "sha256-720b9de0b7c3e96e56f5ff74940fff17d71218b3d25ff50a00b86b7f9734fba4",
+          "integrity": "record-and-replay"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "status": "PASS",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT"
+      ],
+      "reasons": [],
+      "mapped": {
+        "start": 4500,
+        "end": 5100,
+        "text": "Check the next tile."
+      },
+      "source": {
+        "start": 7000,
+        "end": 8200,
+        "text": "Check the next tile."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+          "receiptId": "qr_a2e80ce8063f472a9ca19634",
+          "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
+          "bundleSha256": "sha256-81e3af74a5843eddb7ab3d401a74c3f9240b2a10278728c975f0230bad5b57d7",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+          "receiptId": "qr_0876743b38c8486f91743f2c",
+          "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
+          "bundleSha256": "sha256-40c8946db0e165cbea75da92dedde2c5b79bc66a604ced835295767a74f1ad48",
+          "integrity": "record-and-replay"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "status": "REVIEW",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-DURATION"
+      ],
+      "reasons": [
+        "outside example duration profile"
+      ],
+      "mapped": {
+        "start": 5400,
+        "end": 5500,
+        "text": "Done."
+      },
+      "source": {
+        "start": 8800,
+        "end": 9000,
+        "text": "Done."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+          "receiptId": "qr_a2e80ce8063f472a9ca19634",
+          "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
+          "bundleSha256": "sha256-81e3af74a5843eddb7ab3d401a74c3f9240b2a10278728c975f0230bad5b57d7",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+          "receiptId": "qr_0876743b38c8486f91743f2c",
+          "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
+          "bundleSha256": "sha256-40c8946db0e165cbea75da92dedde2c5b79bc66a604ced835295767a74f1ad48",
+          "integrity": "record-and-replay"
+        },
+        {
+          "rule": "FF-DURATION",
+          "objectId": "sha256-3ee9cb57e899aace66873f44999f05278c0473f6545a37b72eaf25835e24a3f8",
+          "receiptId": "qr_0cf2907c811345c38b2d8e18",
+          "receiptFile": "rule-receipts/FF-DURATION.receipt.json",
+          "bundleSha256": "sha256-6b0019bbfc390bc9475b2d0b32fd82a32823e21d5f186feedc6886c0b45f65c5",
+          "integrity": "record-and-replay"
+        }
+      ]
+    }
+  ],
+  "readyForReview": true,
+  "publishAuthorized": false,
+  "counts": {
+    "PASS": 2,
+    "REVIEW": 2,
+    "DROP": 1
+  },
+  "editMap": {
+    "sourceClock": "source_ms",
+    "outputClock": "output_ms",
+    "segments": [
+      {
+        "start": 0,
+        "end": 4000,
+        "dest": 0,
+        "p": 1,
+        "q": 1
+      },
+      {
+        "start": 6000,
+        "end": 10000,
+        "dest": 4000,
+        "p": 2,
+        "q": 1
+      }
+    ]
+  },
+  "pack": {
+    "sha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
+    "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce"
+  },
+  "proofMode": "fresh-local-mcp",
+  "inputHashes": {
+    "srtSha256": "f4320da9d2299a8a73f125cb9ad2a8f9e9e5bc0e3d6d97812679025fd6f75f28",
+    "editMapSha256": "7d3fb40ad639b60e90b8f4d8a69e685bc636b393d4f60d479b6ebc1c78354800"
+  }
+}

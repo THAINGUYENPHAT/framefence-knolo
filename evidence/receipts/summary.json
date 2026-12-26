@@ -1,0 +1,49 @@
+{
+  "pin": {
+    "sha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
+    "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce",
+    "builtAt": "2026-12-25T03:19:07.883Z",
+    "sourceDigest": "67c041aea7caa5849c61f34cdd36108ea87f979e8fcb23a3ac0110e9f8f660b1"
+  },
+  "exactRuleReceipts": [
+    {
+      "rule": "FF-CLOCK",
+      "query": "retiming coordinate drift",
+      "receipt": "FF-CLOCK.receipt.json",
+      "verification": true,
+      "integrity": "record-and-replay",
+      "ruleObjectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
+      "match": "all"
+    },
+    {
+      "rule": "FF-CUT",
+      "query": "captions across edit cuts",
+      "receipt": "FF-CUT.receipt.json",
+      "verification": true,
+      "integrity": "record-and-replay",
+      "ruleObjectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b",
+      "match": "all"
+    },
+    {
+      "rule": "FF-DURATION",
+      "query": "boundary checks duration profile",
+      "receipt": "FF-DURATION.receipt.json",
+      "verification": true,
+      "integrity": "record-and-replay",
+      "ruleObjectId": "sha256-3ee9cb57e899aace66873f44999f05278c0473f6545a37b72eaf25835e24a3f8",
+      "match": "all"
+    },
+    {
+      "rule": "FF-EXPORT",
+      "query": "human controlled handoff",
+      "receipt": "FF-EXPORT.receipt.json",
+      "verification": true,
+      "integrity": "record-and-replay",
+      "ruleObjectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
+      "match": "all"
+    }
+  ],
+  "tamperRejected": true,
+  "privacy": "synthetic queries, caller-redacted; no private records",
+  "limitation": "Receipt verifies retrieval integrity, not cue truth or permission to publish."
+}

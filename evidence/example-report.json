@@ -1,0 +1,154 @@
+{
+  "profile": "FrameFence example 500–7000ms",
+  "duration": 6000,
+  "rows": [
+    {
+      "id": "A",
+      "status": "PASS",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT"
+      ],
+      "reasons": [],
+      "mapped": {
+        "start": 100,
+        "end": 1100,
+        "text": "The first tile is ready."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "receipt": "evidence/receipts/FF-CLOCK.receipt.json",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "receipt": "evidence/receipts/FF-EXPORT.receipt.json",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "status": "REVIEW",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-CUT"
+      ],
+      "reasons": [
+        "cue crosses a cut; do not invent text"
+      ],
+      "mapped": null,
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "receipt": "evidence/receipts/FF-CLOCK.receipt.json",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "receipt": "evidence/receipts/FF-EXPORT.receipt.json",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c"
+        },
+        {
+          "rule": "FF-CUT",
+          "receipt": "evidence/receipts/FF-CUT.receipt.json",
+          "objectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "status": "DROP",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-CUT"
+      ],
+      "reasons": [
+        "no retained source interval"
+      ],
+      "mapped": null,
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "receipt": "evidence/receipts/FF-CLOCK.receipt.json",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "receipt": "evidence/receipts/FF-EXPORT.receipt.json",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c"
+        },
+        {
+          "rule": "FF-CUT",
+          "receipt": "evidence/receipts/FF-CUT.receipt.json",
+          "objectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "status": "PASS",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT"
+      ],
+      "reasons": [],
+      "mapped": {
+        "start": 4500,
+        "end": 5100,
+        "text": "Check the next tile."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "receipt": "evidence/receipts/FF-CLOCK.receipt.json",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "receipt": "evidence/receipts/FF-EXPORT.receipt.json",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "status": "REVIEW",
+      "rules": [
+        "FF-CLOCK",
+        "FF-EXPORT",
+        "FF-DURATION"
+      ],
+      "reasons": [
+        "outside example duration profile"
+      ],
+      "mapped": {
+        "start": 5400,
+        "end": 5500,
+        "text": "Done."
+      },
+      "verifiedRulePointers": [
+        {
+          "rule": "FF-CLOCK",
+          "receipt": "evidence/receipts/FF-CLOCK.receipt.json",
+          "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac"
+        },
+        {
+          "rule": "FF-EXPORT",
+          "receipt": "evidence/receipts/FF-EXPORT.receipt.json",
+          "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c"
+        },
+        {
+          "rule": "FF-DURATION",
+          "receipt": "evidence/receipts/FF-DURATION.receipt.json",
+          "objectId": "sha256-3ee9cb57e899aace66873f44999f05278c0473f6545a37b72eaf25835e24a3f8"
+        }
+      ]
+    }
+  ],
+  "readyForReview": true,
+  "publishAuthorized": false
+}
