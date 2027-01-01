@@ -1,6 +1,6 @@
 {
   "name": "framefence-proof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -14,7 +14,9 @@
     "verify": "node src/verify.mjs",
     "review": "node src/review.mjs",
     "audit": "node src/export-audit.mjs",
-    "demo:ab": "node src/ab-demo.mjs"
+    "demo:ab": "node src/ab-demo.mjs",
+    "handoff": "node src/handoff.mjs",
+    "demo:handoff": "node src/handoff-demo.mjs"
   },
   "license": "Apache-2.0"
 }

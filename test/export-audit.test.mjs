@@ -22,3 +22,11 @@ test('unresolved boundary crossing is never presented as a complete match',()=>{
 test('an unmatched output may be editorially valid but is never silently approved',()=>{const r=structuredClone(report);r.rows[1].status='REVIEW';r.rows[1].mapped=null;r.rows[1].reasons=['cue crosses a cut; do not invent text'];const a=auditExport(r,good());assert.equal(a.verdict,'MISMATCH');assert.equal(a.sourceAware.unresolved.length,1);assert.match(a.constraints,/may be intentional/);});
 test('output exceeding edit duration is flagged independently',()=>{const g=good();g[3].end=5000;const a=auditExport(report,g);assert.equal(a.timingOnly.passes,false);assert.equal(a.timingOnly.problems[0].type,'OUTPUT_BOUND_OR_DURATION');});
 test('audit HTML keeps caption markup inert and includes clear limitations',()=>{const g=good();g[2].text='<script>alert(1)</script>';const a=auditHtml([['Test',auditExport(report,g)]],report);assert.ok(a.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(!a.includes('<script>'));assert.match(a,/No subtitle export or publication authorization/);});
+test('zero comparable cues must not produce a vacuous exact match',()=>{
+ const r=structuredClone(report);r.rows=[];const a=auditExport(r,[]);
+ assert.equal(a.verdict,'REVIEW_REQUIRED');assert.equal(a.timingOnly.passes,true);assert.equal(a.sourceAware.expectedCount,0);
+ assert.match(auditHtml([['Empty',a]],{...r,counts:{PASS:0,DROP:0,REVIEW:0}}),/No comparable source cues/);
+});
+test('all intentionally dropped cues still require review, not a caption match claim',()=>{
+ const r=structuredClone(report);r.rows=r.rows.filter(c=>c.status==='DROP');assert.equal(auditExport(r,[]).verdict,'REVIEW_REQUIRED');
+});

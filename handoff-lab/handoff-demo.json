@@ -1,0 +1,86 @@
+{
+  "format": "framefence-handoff-demo-v1",
+  "cases": [
+    {
+      "id": "clean",
+      "input": "export-good.srt",
+      "producerVerdict": "EXACT_MATCH_ONLY",
+      "timingOnly": true,
+      "replay": {
+        "format": "framefence-handoff-replay-v1",
+        "replayConsistent": true,
+        "verifiedRules": 4,
+        "verdict": "EXACT_MATCH_ONLY",
+        "inputs": {
+          "srtSha256": "876de34a194ba5fb83101fa9b881f657bf151ec11253f21d5f176c56fd93ba63",
+          "editMapSha256": "e01617d74d71d15744725731b9aee9cc04904cb02e7f0e102ebaeaea303a5985",
+          "exportSha256": "9e79afa082408089206dd421c7d0e3bb9e275a5d61f39c24fe0dca95b2d8832b"
+        },
+        "pack": {
+          "sha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
+          "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce"
+        },
+        "reviewCounts": {
+          "PASS": 4,
+          "REVIEW": 0,
+          "DROP": 1
+        },
+        "exactMatches": 4,
+        "expectedCount": 4,
+        "producerModeLabel": "fresh-local-mcp",
+        "producerModeAttested": false,
+        "publishAuthorized": false,
+        "limitations": "Replay checks pinned rule integrity and deterministic correspondence to the independently supplied bytes. It is not a signature, audio verification, semantic correctness, provenance of the original recording, or authorization to publish."
+      }
+    },
+    {
+      "id": "wrong",
+      "input": "export-bad.srt",
+      "producerVerdict": "MISMATCH",
+      "timingOnly": true,
+      "replay": {
+        "format": "framefence-handoff-replay-v1",
+        "replayConsistent": true,
+        "verifiedRules": 4,
+        "verdict": "MISMATCH",
+        "inputs": {
+          "srtSha256": "876de34a194ba5fb83101fa9b881f657bf151ec11253f21d5f176c56fd93ba63",
+          "editMapSha256": "e01617d74d71d15744725731b9aee9cc04904cb02e7f0e102ebaeaea303a5985",
+          "exportSha256": "8a5518ff5ae7608bccb5c3b6a9019bdc935b553c5c6246a75e00f537fe335ff5"
+        },
+        "pack": {
+          "sha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
+          "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce"
+        },
+        "reviewCounts": {
+          "PASS": 4,
+          "REVIEW": 0,
+          "DROP": 1
+        },
+        "exactMatches": 3,
+        "expectedCount": 4,
+        "producerModeLabel": "local-replay-of-shipped-receipts",
+        "producerModeAttested": false,
+        "publishAuthorized": false,
+        "limitations": "Replay checks pinned rule integrity and deterministic correspondence to the independently supplied bytes. It is not a signature, audio verification, semantic correctness, provenance of the original recording, or authorization to publish."
+      }
+    },
+    {
+      "id": "tampered",
+      "input": "export-bad.srt",
+      "producerVerdict": "EXACT_MATCH_ONLY",
+      "timingOnly": true,
+      "replay": {
+        "replayConsistent": false,
+        "stage": "recomputed export audit",
+        "publishAuthorized": false
+      },
+      "note": "Wrong export with a copied clean verdict, new export digest and correctly corresponding rule pointers. Receipt bytes are unchanged."
+    }
+  ],
+  "samePack": {
+    "sha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
+    "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce"
+  },
+  "limitations": "Synthetic example. Browser presents recorded results; run the CLI to independently replay. No publication authorization."
+}

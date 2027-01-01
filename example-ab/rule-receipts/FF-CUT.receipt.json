@@ -29,15 +29,15 @@
   },
   "receipt": {
     "version": "openclaw-knolo-query-v1",
-    "receiptId": "qr_5577e2a9069b4c0bbac57997",
-    "createdAt": "2026-12-25T16:12:39.492Z",
+    "receiptId": "qr_80c3f19c302e4e0e99f6405f",
+    "createdAt": "2026-12-29T17:40:55.614Z",
     "imageId": "skills",
     "byteSha256": "a5a72571158f700efd56d420f52ed4a39dd47a2fd8fca4b1737825d992599d2a",
     "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce",
     "query": "captions across edit cuts",
     "match": "all",
     "hitCount": 1,
-    "durationMs": 40,
+    "durationMs": 9,
     "queryResult": {
       "version": 1,
       "stateRoot": "sha256-c232bb3f2a173ce8920dd850a593cd15394070f16af7bda13f4eefe9e04d48ce",

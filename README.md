@@ -1,6 +1,32 @@
 # FrameFence — a pinned rule pack for reviewing captions after timeline edits
 
-**Entry prepared for Knolo Open-Source Challenge #294, Lane 3.** Released by human entrant @THAINGUYENPHAT under Apache-2.0 (see LICENSE), with explicit authorization for this public release and challenge entry. All caption examples and rule text are original and fictional. OpenAI AI assistants authored and tested the candidate. No claim of independent human code review is made.
+**V5 supplement to the existing FrameFence Lane 3 entry in Knolo Challenge #294.** The pinned V4 remains unchanged. The human entrant explicitly approved public release and submission of V5 under Apache-2.0 (see LICENSE) on 1 January 2027. All caption examples and rule text are original and fictional. An OpenAI AI assistant authored and tested the candidate. No claim of independent human code review is made.
+
+## New in V5: check the actual handoff, not just the receipts
+
+**[Open the three-case offline handoff lab](handoff-lab/index.html)** after downloading the checkout. No account or dependency installation is needed to read the recorded demonstration.
+
+| Synthetic case | Timing alone | Produced verdict | Second-reader result |
+|---|---|---|---|
+| Correct export | PASS | EXACT_MATCH_ONLY | Consistent; four exact comparisons |
+| Deleted text substituted | PASS | MISMATCH | Consistent; three of four matches |
+| Same wrong export + copied clean verdict + updated digest | PASS | EXACT_MATCH_ONLY (forged) | **Rejected by recomputation** |
+
+All use the same pinned Knowledge Image. In case three the wrong export's rule receipts are byte-identical to case two. The copied good audit's input hash is updated and its expected rule pointers match the wrong report. Valid Knolo retrieval is necessary but insufficient to substantiate the caption verdict.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run demo:handoff -- new-lab
+npm run handoff -- examples/vi/source.srt examples/vi/edits.json examples/vi/export-good.srt handoff-lab/clean
+# Expected exit 3: a consistent audit reporting a mismatch
+npm run handoff -- examples/vi/source.srt examples/vi/edits.json examples/vi/export-bad.srt handoff-lab/wrong
+# Expected exit 1: the claimed good verdict is false for those inputs
+npm run handoff -- examples/vi/source.srt examples/vi/edits.json examples/vi/export-bad.srt handoff-lab/tampered
+```
+
+The read-only second reader checks independently supplied source, edit map and export bytes, re-verifies all four rule bundles using the pinned Knolo CLI, compares exported verify/cite sidecars with fresh CLI output, recomputes both JSON reports from the supplied inputs and compares regenerated HTML with the handed-off display. It trusts neither the producer's verdict nor its hash labels alone. It does **not** attest that the producer actually ran a fresh MCP retrieval, authenticate the originating media, prove the words spoken, or provide publication permission. Use independently held input files: a self-sourced replacement of *all* files is not detectable without an external trusted reference.
+
+Exit 0 = consistent handoff with exact comparable cues only; 3 = consistent handoff requiring review or reporting mismatch; 1 = inconsistent/invalid evidence or inputs; 2 = usage error. **Empty or all-dropped inputs cannot produce a vacuous EXACT_MATCH_ONLY verdict.** Reports may contain private captions; keep them local.
 
 ## Why this pack?
 
@@ -72,7 +98,7 @@ The source [0,4000) remains; [4000,6000) disappears; [6000,10000) runs at 2x spe
 | D | 7000–8200 | PASS, 2x | 4500–5100 |
 | E | 8800–9000 | REVIEW, 100 ms too brief | 5400–5500 |
 
-The decision report includes every cue with a stable ID, rationale and pointers to the verified rules in `evidence/receipts/`. It explicitly does not authorize publishing. `npm test` runs 47 deterministic tests, including 1,000 seeded rational-retiming cases, malformed/UTF-8 SubRip inputs, fractional rounding collisions, invalid clocks, duplicate IDs, overlapping edits, script-markup escaping, wrong-rule receipt substitution, tampered image rejection, stale or falsified cached verification sidecars ignored and regenerated from actual CLI verification/citation, local proof replay, a fresh isolated MCP retrieval → verified report end-to-end test, and ten exact-time/text audit cases (including same-time substitution from a deleted cue, cue renumbering, 1ms drift, duplicate/missing intervals, unresolved cut and markup escaping). Tests run locally on Linux; Windows/macOS execution and browser rendering have not yet been verified.
+The decision report includes every cue with a stable ID, rationale and pointers to the verified rules in `evidence/receipts/`. It explicitly does not authorize publishing. `npm test` runs 58 deterministic tests, including 5,292 independently enumerated cut/speed/cue combinations, 1,000 seeded rational-retiming cases, eight second-reader replay tests, two zero-comparable-cue cases, malformed/UTF-8 SubRip inputs, fractional rounding collisions, invalid clocks, duplicate IDs, overlapping edits, script-markup escaping, wrong-rule receipt substitution, tampered image rejection, stale or falsified cached verification sidecars ignored and regenerated from actual CLI verification/citation, local proof replay, a fresh isolated MCP retrieval → verified report end-to-end test, and ten exact-time/text audit cases (including same-time substitution from a deleted cue, cue renumbering, 1ms drift, duplicate/missing intervals, unresolved cut and markup escaping). Tests run locally on Linux; Windows/macOS execution and live browser rendering have not yet been verified. The handoff lab is a CSS-only case gallery of recorded CLI outputs, not a browser receipt verifier.
  
 ### Evidence and provenance
 - `skills/`: four original Markdown rule cards and machine-readable metadata.
@@ -80,6 +106,7 @@ The decision report includes every cue with a stable ID, rationale and pointers 
 - `evidence/receipts/`: actual redacted bundles and CLI verify/cite outputs. Queries are synthetic.
 - `evidence/example-report.json`: original deterministic caption decision output.
 - `examples/`: synthetic SubRip and edit-map pair; `examples/vi/` provides the original A/B input and both exported SRT files.
+- `handoff-lab/`: actual generated good/incorrect audits and an intentionally forged audit copy (clearly marked invalid); per-case replay results in JSON and the offline case gallery. The pinned image is unchanged.
 - `example-ab/`: genuine A/B verdicts plus source review and fresh MCP receipt evidence with verified source-rule bindings.
 - `example-review/`: actual fresh MCP evidence, portable rule receipts, JSON and locally openable HTML reviewer report. Fresh receipt IDs may differ per run by design; the image pin and semantic cue decisions stay unchanged.
 - `evidence/export-report.json`: actual export report with the local image path replaced by relative basename for portability.

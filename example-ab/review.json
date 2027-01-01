@@ -24,17 +24,17 @@
         {
           "rule": "FF-CLOCK",
           "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
-          "receiptId": "qr_37aedc9f15a749378d277dba",
+          "receiptId": "qr_f4885610a9894069b0e876f9",
           "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
-          "bundleSha256": "sha256-761e21cad6b2a6935a04ec5fe0a7ead2e9a1daedc666897ab4422cc5679636f1",
+          "bundleSha256": "sha256-06dc50a305a11553bb6e78e918c4dfe57e9e1116ce1d386b19daa977cfae285c",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-EXPORT",
           "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
-          "receiptId": "qr_a81816d66d714cf8a97050ff",
+          "receiptId": "qr_ecbd655aac424abe956e68f4",
           "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
-          "bundleSha256": "sha256-d12bb8bcac34db9388925870fff63b5452280203621a993c80ec16ccdb9410c5",
+          "bundleSha256": "sha256-87a917523c74d0634557666d7a6db3626ebdb62999b9b91d35818f0d923a097f",
           "integrity": "record-and-replay"
         }
       ]
@@ -61,17 +61,17 @@
         {
           "rule": "FF-CLOCK",
           "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
-          "receiptId": "qr_37aedc9f15a749378d277dba",
+          "receiptId": "qr_f4885610a9894069b0e876f9",
           "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
-          "bundleSha256": "sha256-761e21cad6b2a6935a04ec5fe0a7ead2e9a1daedc666897ab4422cc5679636f1",
+          "bundleSha256": "sha256-06dc50a305a11553bb6e78e918c4dfe57e9e1116ce1d386b19daa977cfae285c",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-EXPORT",
           "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
-          "receiptId": "qr_a81816d66d714cf8a97050ff",
+          "receiptId": "qr_ecbd655aac424abe956e68f4",
           "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
-          "bundleSha256": "sha256-d12bb8bcac34db9388925870fff63b5452280203621a993c80ec16ccdb9410c5",
+          "bundleSha256": "sha256-87a917523c74d0634557666d7a6db3626ebdb62999b9b91d35818f0d923a097f",
           "integrity": "record-and-replay"
         }
       ]
@@ -97,25 +97,25 @@
         {
           "rule": "FF-CLOCK",
           "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
-          "receiptId": "qr_37aedc9f15a749378d277dba",
+          "receiptId": "qr_f4885610a9894069b0e876f9",
           "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
-          "bundleSha256": "sha256-761e21cad6b2a6935a04ec5fe0a7ead2e9a1daedc666897ab4422cc5679636f1",
+          "bundleSha256": "sha256-06dc50a305a11553bb6e78e918c4dfe57e9e1116ce1d386b19daa977cfae285c",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-EXPORT",
           "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
-          "receiptId": "qr_a81816d66d714cf8a97050ff",
+          "receiptId": "qr_ecbd655aac424abe956e68f4",
           "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
-          "bundleSha256": "sha256-d12bb8bcac34db9388925870fff63b5452280203621a993c80ec16ccdb9410c5",
+          "bundleSha256": "sha256-87a917523c74d0634557666d7a6db3626ebdb62999b9b91d35818f0d923a097f",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-CUT",
           "objectId": "sha256-2c8375befea0c0b3c5e7b8027b29aef30cccf12a61fbd1bcd73a09d580478f9b",
-          "receiptId": "qr_5577e2a9069b4c0bbac57997",
+          "receiptId": "qr_80c3f19c302e4e0e99f6405f",
           "receiptFile": "rule-receipts/FF-CUT.receipt.json",
-          "bundleSha256": "sha256-9af8c8f942803c8b423fd408fbf3bd3bfd66db9a3ea2270cb7c4e0d2ad7be4bc",
+          "bundleSha256": "sha256-2df7d76f4377b1add39ed8f3bc7d38a62fbeb05c589f693b7f6fcb2929d978ca",
           "integrity": "record-and-replay"
         }
       ]
@@ -142,17 +142,17 @@
         {
           "rule": "FF-CLOCK",
           "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
-          "receiptId": "qr_37aedc9f15a749378d277dba",
+          "receiptId": "qr_f4885610a9894069b0e876f9",
           "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
-          "bundleSha256": "sha256-761e21cad6b2a6935a04ec5fe0a7ead2e9a1daedc666897ab4422cc5679636f1",
+          "bundleSha256": "sha256-06dc50a305a11553bb6e78e918c4dfe57e9e1116ce1d386b19daa977cfae285c",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-EXPORT",
           "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
-          "receiptId": "qr_a81816d66d714cf8a97050ff",
+          "receiptId": "qr_ecbd655aac424abe956e68f4",
           "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
-          "bundleSha256": "sha256-d12bb8bcac34db9388925870fff63b5452280203621a993c80ec16ccdb9410c5",
+          "bundleSha256": "sha256-87a917523c74d0634557666d7a6db3626ebdb62999b9b91d35818f0d923a097f",
           "integrity": "record-and-replay"
         }
       ]
@@ -179,17 +179,17 @@
         {
           "rule": "FF-CLOCK",
           "objectId": "sha256-3aeb13c9e6ed9a744f736127e5b64380e5769b163282823828da5b4a9f6dbcac",
-          "receiptId": "qr_37aedc9f15a749378d277dba",
+          "receiptId": "qr_f4885610a9894069b0e876f9",
           "receiptFile": "rule-receipts/FF-CLOCK.receipt.json",
-          "bundleSha256": "sha256-761e21cad6b2a6935a04ec5fe0a7ead2e9a1daedc666897ab4422cc5679636f1",
+          "bundleSha256": "sha256-06dc50a305a11553bb6e78e918c4dfe57e9e1116ce1d386b19daa977cfae285c",
           "integrity": "record-and-replay"
         },
         {
           "rule": "FF-EXPORT",
           "objectId": "sha256-d37ced7c3cb8eda89d80f97c0c1ecf47c824712f74543aa7672983e3325be32c",
-          "receiptId": "qr_a81816d66d714cf8a97050ff",
+          "receiptId": "qr_ecbd655aac424abe956e68f4",
           "receiptFile": "rule-receipts/FF-EXPORT.receipt.json",
-          "bundleSha256": "sha256-d12bb8bcac34db9388925870fff63b5452280203621a993c80ec16ccdb9410c5",
+          "bundleSha256": "sha256-87a917523c74d0634557666d7a6db3626ebdb62999b9b91d35818f0d923a097f",
           "integrity": "record-and-replay"
         }
       ]

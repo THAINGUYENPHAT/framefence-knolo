@@ -40,11 +40,11 @@ export function auditExport(sourceReview,actual){
  }
  for(const a of actual)if(!expectedByTime.has(key(a)))comparisons.push({type:'UNMATCHED_OUTPUT_INTERVAL',expected:null,actual:[a],matchingDeletedSourceIds:removedByText.get(a.text)??[]});
  const mismatch=comparisons.some(c=>c.type!=='EXACT_MATCH')||outputProblems.length>0;
- return {verdict:mismatch?'MISMATCH':unresolved.length?'REVIEW_REQUIRED':'EXACT_MATCH_ONLY',
+ return {verdict:mismatch?'MISMATCH':(unresolved.length||eligible.length===0)?'REVIEW_REQUIRED':'EXACT_MATCH_ONLY',
   timingOnly:{passes:outputProblems.length===0,problems:outputProblems,cueCount:actual.length},
   sourceAware:{expectedCount:eligible.length,exactMatches:comparisons.filter(c=>c.type==='EXACT_MATCH').length,comparisons,unresolved},
   pack:sourceReview.pack,proofMode:sourceReview.proofMode,sourceReviewHashes:sourceReview.inputHashes,
-  constraints:'Exact matching compares supplied strings and integer intervals, not meaning, truth, real audio or publication permission. Unresolved source cues require human review; an unmatched output may be intentional. A string matching a deleted cue is evidence of a text match, not proof of where the audio came from.',
+  constraints:'Exact matching compares supplied strings and integer intervals, not meaning, truth, real audio or publication permission. Unresolved source cues and zero comparable cues require human review; an unmatched output may be intentional. A string matching a deleted cue is evidence of a text match, not proof of where the audio came from.',
   publishAuthorized:false};
 }
 export function auditPanel(label,result){
@@ -57,7 +57,7 @@ export function auditPanel(label,result){
  }).join('');
  const errors=result.timingOnly.problems.map(p=>'<li>'+h(p.type)+' · export cue '+h(p.exportId)+'</li>').join('');
  const unresolved=result.sourceAware.unresolved.map(r=>'<li>Source cue '+h(r.sourceId)+': '+h(r.reasons.join('; '))+'</li>').join('');
- return '<section><header><h2>'+h(label)+'</h2><strong class="'+tone+'">'+h(result.verdict)+'</strong></header><div class="stats"><div>File-only timing<strong class="'+(result.timingOnly.passes?'good':'bad')+'">'+(result.timingOnly.passes?'PASS':'FAIL')+'</strong></div><div>Export cues<strong>'+result.timingOnly.cueCount+'</strong></div><div>Source matches<strong>'+result.sourceAware.exactMatches+' / '+result.sourceAware.expectedCount+'</strong></div></div>'+(errors?'<ul>'+errors+'</ul>':'')+(unresolved?'<p class="warn">Unresolved source decisions</p><ul>'+unresolved+'</ul>':'')+'<table><thead><tr><th>Output interval</th><th>Expected source text</th><th>Actual export</th><th>Comparison</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+ return '<section><header><h2>'+h(label)+'</h2><strong class="'+tone+'">'+h(result.verdict)+'</strong></header><div class="stats"><div>File-only timing<strong class="'+(result.timingOnly.passes?'good':'bad')+'">'+(result.timingOnly.passes?'PASS':'FAIL')+'</strong></div><div>Export cues<strong>'+result.timingOnly.cueCount+'</strong></div><div>Source matches<strong>'+result.sourceAware.exactMatches+' / '+result.sourceAware.expectedCount+'</strong></div></div>'+(errors?'<ul>'+errors+'</ul>':'')+(unresolved?'<p class="warn">Unresolved source decisions</p><ul>'+unresolved+'</ul>':'')+(result.sourceAware.expectedCount===0?'<p class="warn">No comparable source cues: an empty match is not evidence of caption accuracy.</p>':'')+'<table><thead><tr><th>Output interval</th><th>Expected source text</th><th>Actual export</th><th>Comparison</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
 }
 export function auditHtml(panels,report,{demo=false}={}){
  const title=demo?'Same timestamps. One wrong subtitle.':'Compare edited captions against a known source';
